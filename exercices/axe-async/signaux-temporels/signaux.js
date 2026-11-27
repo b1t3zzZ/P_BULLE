@@ -1,10 +1,13 @@
 // @ts-check
 
 /**
- * Exécute un callback après un délai.
+ *
+ * @param callback La fonction callback
+ * @param delay Le delay defini
  */
 export function runLater(callback, delay) {
-  // TODO
+
+
 }
 
 /**
@@ -12,7 +15,10 @@ export function runLater(callback, delay) {
  */
 export function sendSignal(message, delay, callback) {
 
+
+
 }
+
 
 /**
  * Double une valeur puis la transmet à un callback après un délai.
