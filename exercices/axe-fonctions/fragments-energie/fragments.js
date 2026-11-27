@@ -1,43 +1,64 @@
 // @ts-check
 
 /**
- * Additionne un nombre variable de fragments d'énergie.
+ *
+ * @param fragments La valeur
+ * @returns {number} La somme de fragments
  */
 export function sumFragments(...fragments) {
-  // TODO
+  let sum = 0;
+    for (const fragment of fragments) {
+        sum += fragment;
+  }
+    return sum;
 }
 
 /**
- * Compte le nombre de fragments reçus.
+ *
+ * @param fragments La valeur
+ * @returns {number} Le nombre de valeurs
  */
 export function countFragments(...fragments) {
-  // TODO
+  let count = 0;
+    for (const fragment of fragments) {
+      count++;
+  }
+    return count;
 }
 
 /**
- * Calcule la moyenne des fragments reçus.
+ *
+ * @param fragments La valeur
+ * @returns {number} La moyenne de valeurs
  */
 export function averageFragments(...fragments) {
-  // TODO
+  return sumFragments(...fragments) / fragments.length;
 }
 
 /**
- * Ajoute la somme des fragments à une valeur de base.
+ *
+ * @param base Parametre obligatoire
+ * @param fragments La valeur
+ * @returns {*} La somme de fragments calculé avec la base
  */
 export function totalWithBase(base, ...fragments) {
-  // TODO
+  return base + sumFragments(...fragments);
 }
 
 /**
- * Construit un libellé indiquant le nombre de valeurs.
+ *
+ * @param name Le nom de la valeur
+ * @param values La valeur
+ * @returns {string} L'affichage d'ensemble
  */
 export function formulaLabel(name, ...values) {
-  // TODO
+    return `${name} : ${countFragments(...values)} valeurs`;
 }
 
 /**
  * Prépare un résumé contenant la somme des valeurs.
  */
 export function prepareMixture(name, ...values) {
-  // TODO
+  let total = sumFragments(...values);
+  return `${name} = ${total}`;
 }
