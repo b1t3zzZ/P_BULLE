@@ -4,28 +4,38 @@
  * Ajoute un artefact à l'inventaire.
  */
 export function addArtifact(inventory, artifact) {
-  // TODO
+    inventory.push(artifact);
+    return inventory;
 }
 
 /**
  * Retire le dernier artefact de l'inventaire.
  */
 export function removeLastArtifact(inventory) {
-  // TODO
+  return inventory.pop();
+
 }
 
 /**
- * Remplace un artefact à une position donnée.
+ *
+ * @param inventory Le Array
+ * @param index Le position de supprime
+ * @param artifact La valeur
+ * @returns {*} Resultat renouvelle
  */
 export function replaceArtifact(inventory, index, artifact) {
-  // TODO
+
+    inventory.splice(index, 1, artifact);
+    return inventory;
 }
 
 /**
  * Recherche un artefact par son nom.
  */
 export function findArtifact(inventory, name) {
-  // TODO
+
+    return inventory.find(name);
+
 }
 
 /**
