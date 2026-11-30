@@ -34,7 +34,7 @@ export function replaceArtifact(inventory, index, artifact) {
  */
 export function findArtifact(inventory, name) {
 
-    return inventory.find(name);
+    return inventory.find((names) => names === name);
 
 }
 
@@ -42,12 +42,14 @@ export function findArtifact(inventory, name) {
  * Normalise le nom d'un artefact.
  */
 export function normalizeArtifactName(name) {
-  // TODO
+
+    return name.trim().toLowerCase();
 }
 
 /**
  * Indique si un code commence par le préfixe des Archives.
  */
 export function isArchiveCode(code) {
-  // TODO
+
+    return code.startsWith("ARC-");
 }
