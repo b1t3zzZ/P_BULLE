@@ -84,9 +84,12 @@ export function compareFormulas(first, second) {
  * Fusionne deux formules en une nouvelle formule, sans modifier les originales.
  */
 export function fuseFormulas(name, first, second) {
-  return{
+
+
+
+    return{
         energy: first.energy + second.energy,
-        ingredients: first.ingredients + second.ingredients,
+        ingredients: first.ingredients.concat(second.ingredients),
         name: name
     }
 
