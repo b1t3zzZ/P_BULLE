@@ -6,7 +6,7 @@
  * @param delay Le delay defini
  */
 export function runLater(callback, delay) {
-
+    setTimeout(callback, delay);
 
 }
 
@@ -14,9 +14,7 @@ export function runLater(callback, delay) {
  * Transmet un message à un callback après un délai.
  */
 export function sendSignal(message, delay, callback) {
-
-
-
+    callback(message);
 }
 
 
@@ -24,12 +22,12 @@ export function sendSignal(message, delay, callback) {
  * Double une valeur puis la transmet à un callback après un délai.
  */
 export function doubleLater(value, delay, callback) {
-  // TODO
+    callback(value*2);
 }
 
 /**
  * Construit un statut puis le transmet après un délai.
  */
 export function delayedStatus(name, delay, callback) {
-  // TODO
+    callback(`${name} prêt`);
 }
