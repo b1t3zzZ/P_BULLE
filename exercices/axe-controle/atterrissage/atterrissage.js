@@ -9,7 +9,7 @@ export const MAX_WIND = 3;
  * @returns {*} La nombre de la vitesse
  */
 export function verticalSpeed(wind) {
-  return DESCENT_SPEED + wind;
+    return DESCENT_SPEED + wind;
 }
 
 /**
@@ -19,12 +19,11 @@ export function verticalSpeed(wind) {
  * @returns {*|number} Le resultat de changement
  */
 export function nextAltitude(altitude, wind) {
-  if(altitude + verticalSpeed(wind) < 0) {
-      return 0;
-  }
-  else{
-      return altitude + verticalSpeed(wind)
-  }
+    if (altitude + verticalSpeed(wind) <= 0) {
+        return 0;
+    } else {
+        return altitude + verticalSpeed(wind);
+    }
 }
 
 /**
@@ -37,35 +36,43 @@ export function randomWind() {
 }
 
 /**
- * Simule un atterrissage et compte sa durée.
+ *
+ * @param startAltitude Le nombre de l'altitude
+ * @returns {number} La duration de landing
  */
 export function landingDuration(startAltitude) {
     let second = 0;
+    let altitude = startAltitude;
 
-    while (startAltitude !== 0){
-      let vent = randomWind();
-      startAltitude = nextAltitude(startAltitude, vent);
+    while (altitude !== 0) {
+        let vent = randomWind();
 
-      second++;
-  }
-  return second;
+        altitude = nextAltitude(altitude, vent);
+
+        second++;
+    }
+    return second;
 }
 
 /**
- * Indique si le drone atterrit avant l'épuisement de sa batterie.
+ *
+ * @param startAltitude L'atitude
+ * @param battery La battery du drone
+ * @returns {boolean} Si il a réussi land
  */
 export function hasGracefullyLanded(startAltitude, battery) {
     let second = 0;
+    let wind;
 
-    while (battery >= 0 || startAltitude > 0) {
-      let vent = randomWind();
-      startAltitude = nextAltitude(startAltitude, vent);
-      second++;
-      battery--;
-      if (battery <= 0) {
-          return false;
-      }
+    while (battery > 0 && startAltitude > 0) {
+        wind = randomWind();
 
-  }
-  return true;
+        startAltitude = nextAltitude(startAltitude, wind);
+
+        second++;
+        battery--;
+
+    }
+
+    return startAltitude <= battery * 10;
 }
