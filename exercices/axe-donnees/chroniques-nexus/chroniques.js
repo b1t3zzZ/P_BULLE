@@ -4,45 +4,53 @@
  * Représente une découverte conservée dans les Archives.
  */
 export class Discovery {
-  /**
-   * Crée une nouvelle découverte.
-   */
-  constructor(name, date, importance) {
-    // TODO
-  }
+    /**
+     *
+     * @param name
+     * @param date
+     * @param importance
+     */
+    constructor(name, date, importance) {
+        this.name = name;
+        this.date = date;
+        this.importance = importance;
+    }
 
-  /**
-   * Indique si la découverte est importante.
-   */
-  isImportant() {
-    // TODO
-  }
+    /**
+     * Indique si la découverte est importante.
+     */
+    isImportant() {
+        return this.importance >= 4;
+    }
 
-  /**
-   * Retourne l'année de la découverte.
-   */
-  year() {
-    // TODO
-  }
+    /**
+     * Retourne l'année de la découverte.
+     */
+    year() {
+        return this.date.getFullYear();
+    }
 }
 
 /**
  * Calcule le nombre de jours entre deux dates.
  */
 export function daysBetween(date1, date2) {
-  // TODO
+    let days = 1000 * 60 * 60 * 24;
+    let difference = date2.getTime() - date1.getTime();
+    return difference / days;
 }
 
 /**
  * Recherche une découverte par son nom.
  */
 export function findDiscovery(discoveries, name) {
-  // TODO
+    return discoveries.find(discovery => discovery.name === name);
+
 }
 
 /**
  * Construit un résumé d'une découverte.
  */
 export function discoverySummary(discovery) {
-  // TODO
+    return `${discovery.name} - ${discovery.date.getFullYear()}`;
 }
