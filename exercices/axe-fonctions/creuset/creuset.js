@@ -3,9 +3,8 @@
 import {averageFragments, countFragments, sumFragments} from '../fragments-energie/fragments.js';
 
 /**
- *
- * @param name Le nom
- * @param ingredients Les ingredients
+ * @param {string} name - Le nom de la formule.
+ * @param {...number} ingredients - Les valeurs énergétiques des ingrédients.
  * @returns {{energy: number, ingredients: *[], name: *}} le titre d'affichage d'ensemble
  */
 export function createFormula(name, ...ingredients) {
@@ -17,7 +16,11 @@ export function createFormula(name, ...ingredients) {
 }
 
 /**
- * Répartit une énergie en parts égales.
+ *
+ * @param {number} energy - L'énergie totale à répartir.
+ * @param {number} parts - Le nombre de parts souhaité.
+ * @returns {{remainder: number, share: number}} Un objet contenant la part entière et le reste.
+ *
  */
 export function splitEnergy(energy, parts) {
     let share = Math.floor(energy/parts);
@@ -54,11 +57,13 @@ export function analyzeFormula(formula) {
         min: min,
         name: formula.name,
     }
-
 }
 
 /**
- * Compare l'énergie de deux formules.
+ *
+ * @param {Formula} first - La première formule.
+ * @param {Formula} second - La deuxième formule.
+ * @returns {{gap: number, strongest: string | null}} L'écart d'énergie et le nom de la formule la plus forte (ou `null` en cas d'égalité).
  */
 export function compareFormulas(first, second) {
     let strongest;
@@ -81,16 +86,16 @@ export function compareFormulas(first, second) {
 }
 
 /**
- * Fusionne deux formules en une nouvelle formule, sans modifier les originales.
+ *
+ * @param {string} name - Le nom de la nouvelle formule fusionnée.
+ * @param {Formula} first - La première formule.
+ * @param {Formula} second - La deuxième formule.
+ * @returns {Formula} La nouvelle formule résultant de la fusion.
  */
 export function fuseFormulas(name, first, second) {
-
-
-
     return{
         energy: first.energy + second.energy,
         ingredients: first.ingredients.concat(second.ingredients),
         name: name
     }
-
 }
