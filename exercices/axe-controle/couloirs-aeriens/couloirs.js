@@ -5,7 +5,7 @@ export const MAX_DRONES_PER_CORRIDOR = 5;
 /**
  *
  * @param altitude L'altitude
- * @returns {*} Affichage
+ * @returns {*} Affichage de l'altitude, s'il est invalide - erreur
  */
 export function validateAltitude(altitude) {
     switch (altitude) {
@@ -22,8 +22,8 @@ export function validateAltitude(altitude) {
 
 /**
  *
- * @param altitudes
- * @param altitude
+ * @param altitudes La liste des altitudes
+ * @param altitude L'altitude qu'on veut chercher
  */
 export function countAtAltitude(altitudes, altitude) {
     let count = 0;
@@ -36,49 +36,49 @@ export function countAtAltitude(altitudes, altitude) {
 }
 
 /**
- * Vérifie qu'un couloir ne dépasse pas sa capacité.
+ *
+ * @param altitudes La liste des altitudes
+ * @param altitude L'altitude qu'on veut chercher
+ * @returns {number} Le nombre des items dans cette liste
  */
 export function checkCorridor(altitudes, altitude) {
     let count = 0;
 
     for (let i of altitudes) {
-
         if (i === altitude) {
             count++;
         }
-
-        if(count > MAX_DRONES_PER_CORRIDOR){
+        if (count > MAX_DRONES_PER_CORRIDOR) {
             throw new Error(`Collision à ${altitude} m`);
         }
-
-
     }
     return count;
 }
 
 /**
- * Vérifie les altitudes et la capacité de tous les couloirs.
+ *
+ * @param {number[]} altitudes - La liste de toutes les altitudes des drones.
+ * @returns {string} Un message confirmant que l'espace aérien est sûr.
  */
 export function checkAirspace(altitudes) {
     for (let i of altitudes) {
         validateAltitude(i);
-
     }
     for (let i of altitudes) {
         checkCorridor(altitudes, i);
     }
-
     return "Espace aérien sûr";
 }
 
 /**
- * Produit un rapport sans propager les erreurs de validation.
+ *
+ * @param {number[]} altitudes - La liste de toutes les altitudes des drones.
+ * @returns {string} Le statut de l'espace aérien ou un message d'alerte détaillé.
  */
 export function airspaceReport(altitudes) {
-    try{
-
+    try {
         return checkAirspace(altitudes);
-    }catch(error){
+    } catch (error) {
         return `Alerte : ${error.message}`;
     }
 }
