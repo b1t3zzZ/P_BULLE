@@ -1,13 +1,26 @@
 // @ts-check
 
-// TODO : importer createArtifact et artifactLabel depuis ../fiches-artefacts/artefacts.js
-// TODO : importer isArchiveCode et normalizeArtifactName depuis ../inventaire-archives/inventaire.js
+import {createArtifact, artifactLabel} from "../fiches-artefacts/artefacts.js";
+import {isArchiveCode, normalizeArtifactName} from "../inventaire-archives/inventaire.js";
 
 /**
  * Transforme une ligne du registre en fiche d'artefact.
  */
 export function parseEntry(line) {
-  // TODO
+  line = line.split(";");
+  for (const x of line) {
+    line = line[x].trim();
+  }
+
+  if(!isArchiveCode(line[0])) {
+    throw new Error(`Code invalide : ${line[0]}`);
+  }
+
+  if(!(typeof line[2] === "number")) {
+    throw new Error(`Puissance invalide : ${line[1]}`);
+  }
+
+
 }
 
 /**
